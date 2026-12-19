@@ -132,4 +132,33 @@ const { title, description, date, cover, links } = data;
       display: none;
     }
   }
+
+  // 播放器
+  .mfuns-player .mfuns-player-videotime {
+    // width: 140px;
+  }
+  .mfuns-player .mfuns-player-danmakubar {
+    display: none;
+  }
+  @media (max-width: 480px) {
+    .mfuns-player .mfuns-player-videotime {
+      width: 100px;
+    }
+    .mfuns-player .mfuns-player-button-pip,
+    .mfuns-player .mfuns-player-button-loop {
+      display: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .mfuns-player-videotime {
+      position: absolute;
+      pointer-events: none;
+      top: -36px;
+      left: 0;
+      display: none;
+    }
+    .mfuns-player.is-active .mfuns-player-videotime {
+      display: block;
+    }
+  }
 </style>
