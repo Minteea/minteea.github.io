@@ -32,9 +32,9 @@ const iframeSources = new Set(["bilibili", "acfun"]);
 
 function getAvailableSources(data: VideoData) {
   const sources: string[] = [];
+  data.videoParts?.length && sources.push("netdisk");
   (data.links.av || data.links.bv) && sources.push("bilibili");
   data.links.ac && sources.push("acfun");
-  data.videoParts?.length && sources.push("netdisk");
   return sources;
 }
 
