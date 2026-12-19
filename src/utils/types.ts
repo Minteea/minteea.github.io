@@ -8,6 +8,8 @@ export interface VideoData {
   links: Record<string, any>;
   cover?: string;
   coverId?: string;
+  themeColor?: string;
+  videoParts?: string[];
 }
 
 export interface PostData {

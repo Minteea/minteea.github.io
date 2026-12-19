@@ -1,8 +1,9 @@
-import { createSignal, For } from "solid-js";
+import { createSignal, For, Match, Switch } from "solid-js";
 import type { VideoData } from "@utils/types";
 import "./video-player.scss";
+import VideoPlayerContent from "./MfunsVideoPlayerContent";
 
-function getVideoSrc(source: string, data: VideoData, part: number = 1) {
+function getVideoIframeSrc(source: string, data: VideoData, part: number = 1) {
   switch (source) {
     case "bilibili": {
       const av = data.links.av;
@@ -20,10 +21,20 @@ function getVideoSrc(source: string, data: VideoData, part: number = 1) {
   }
 }
 
+const sourceNames = new Map([
+  ["bilibili", "Bilibili"],
+  ["acfun", "AcFun"],
+  ["mfuns", "Mfuns"],
+  ["netdisk", "网盘"],
+]);
+
+const iframeSources = new Set(["bilibili", "acfun"]);
+
 function getAvailableSources(data: VideoData) {
   const sources: string[] = [];
   (data.links.av || data.links.bv) && sources.push("bilibili");
   data.links.ac && sources.push("acfun");
+  data.videoParts?.length && sources.push("netdisk");
   return sources;
 }
 
@@ -33,13 +44,25 @@ export default function VideoSourcePlayer({ data }: { data: VideoData }) {
 
   return (
     <div class="videoplayer videoplayer--source">
-      <iframe
-        id="videoplayer-embed"
-        src={getVideoSrc(source(), data)}
-        scrolling="no"
-        frameborder="no"
-        allowfullscreen={true}
-      ></iframe>
+      <Switch fallback={<div>无法从视频源播放该视频</div>}>
+        <Match when={source() == "netdisk"}>
+          <VideoPlayerContent
+            title={data.title}
+            videoParts={data.videoParts || []}
+            themeColor={data.themeColor || undefined}
+          />
+        </Match>
+        <Match when={iframeSources.has(source())}>
+          <iframe
+            id="videoplayer-embed"
+            src={getVideoIframeSrc(source(), data)}
+            scrolling="no"
+            frameborder="no"
+            allowfullscreen={true}
+          ></iframe>
+        </Match>
+      </Switch>
+
       <hr />
       <div class="videoplayer-toolbar">
         <div
@@ -56,7 +79,7 @@ export default function VideoSourcePlayer({ data }: { data: VideoData }) {
                   }}
                   class={source() === s ? "is-active" : ""}
                 >
-                  {s}
+                  {sourceNames.get(s) || s}
                 </li>
               )}
             </For>

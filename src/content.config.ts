@@ -32,6 +32,8 @@ export const collections = {
         })
         .nullish(),
       pieceId: z.string(),
+      videoParts: z.array(z.string()).nullish(),
+      themeColor: z.string().nullish(),
     }),
   }),
   live: defineCollection({

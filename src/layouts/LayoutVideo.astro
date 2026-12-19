@@ -52,7 +52,7 @@ const { title, description, date, cover, links } = data;
     />
   </header>
   <div class="content-player">
-    <VideoSourcePlayer data={data as any} client:load />
+    <VideoSourcePlayer data={data as any} client:only="solid-js" />
   </div>
   <main class="content content-main">
     <slot />
