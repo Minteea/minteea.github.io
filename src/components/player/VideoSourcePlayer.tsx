@@ -16,6 +16,10 @@ function getVideoIframeSrc(source: string, data: VideoData, part: number = 1) {
       const ac = data.links.ac;
       return `https://www.acfun.cn/player/ac${ac}`;
     }
+    case "mfuns": {
+      const mv = data.links.mv;
+      return `https://www.mfuns.net/embed/${mv}`;
+    }
     default:
       return "";
   }
@@ -28,13 +32,14 @@ const sourceNames = new Map([
   ["netdisk", "网盘"],
 ]);
 
-const iframeSources = new Set(["bilibili", "acfun"]);
+const iframeSources = new Set(["bilibili", "acfun", "mfuns"]);
 
 function getAvailableSources(data: VideoData) {
   const sources: string[] = [];
   data.videoParts?.length && sources.push("netdisk");
   (data.links.av || data.links.bv) && sources.push("bilibili");
   data.links.ac && sources.push("acfun");
+  data.links.mv && sources.push("mfuns");
   return sources;
 }
 
