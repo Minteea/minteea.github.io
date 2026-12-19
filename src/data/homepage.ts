@@ -6,10 +6,10 @@ interface HomepageLatestVideoData {
 }
 
 export const latestVideo: HomepageLatestVideoData = {
-  title: "【糖豆人手书】预言的勇者",
-  description: "在糖豆王国，一名只会唱歌的吟游糖豆，被水晶球的预言选中为「冲破黑暗」的勇者…… \n用大风老师的歌和PV做了一个糖豆人手书，希望路过的观众朋友们看得满意⭐  ",
-  slug: "202512-fallguys-brave",
-  cover: "https://i2.hdslb.com/bfs/archive/9c199f20745e0f3e1b7510c6ed36574d8e67dd22.jpg"
+  title: "我竟然长出了狐狸耳朵和尾巴？！——《我变成狐狸了》上篇",
+  description: "和朋友去山上闲逛，遇到了一只狐狸。然后因为惹怒了狐狸被咬了一口……于是第二天长出了狐狸耳朵和尾巴w(ﾟДﾟ)w",
+  slug: "202612-fox-ep01",
+  cover: "https://i2.hdslb.com/bfs/archive/2a69d3ab5fb69eb9df80efa79a1a100275f4307e.jpg"
 }
 
 
